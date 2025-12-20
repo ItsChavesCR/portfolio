@@ -22,7 +22,7 @@ export default function About() {
         </p>
         <div className="flex flex-wrap gap-4">
           <Button  className="bg-teal-500 hover:bg-teal-600">
-            <a href="/cv.pdf" className="flex items-center">
+            <a href="/CV-Aaron Chaves Baltodano - EN.pdf" className="flex items-center">
             <FileText className="mr-2 h-4 w-4" /> Descargar CV
             </a>
           </Button>

@@ -29,14 +29,21 @@ export default function AboutPage() {
       description:
         "Especialización en Programación de Aplicaciones Informaticas",
     },
+    {
+      degree: "Bachillerato en Ingeniería en Sistemas de Información",
+      institution: "Universidad Nacional de Costa Rica",
+      period: "2022 - 2025",
+      description:
+        "Graduación prevista para 2026. Enfocado en Desarrollo de Software y Sistemas de Información",
+    },
   ];
 
   // Datos de certificaciones
   const certifications = [
     {
-      name: "React y Avanzado",
-      issuer: "Udemy",
-      year: "2023",
+      name: "Scrum Fundamentals Certified (SFC)",
+      issuer: "SCRUMstudy",
+      year: "2024",
     },
     {
       name: "Automatización robótica de procesos RPA",
@@ -46,6 +53,11 @@ export default function AboutPage() {
     {
       name: "Next.js: El framework de React para producción",
       issuer: "Dev Talles",
+      year: "2025",
+    },
+    {
+      name: "Master React: Learn ReactJS, Hooks, MERN, NodeJS, JWT+",
+      issuer: "Udemy",
       year: "2025",
     },
   ];
