@@ -1,11 +1,13 @@
 // @ts-check
 import { defineConfig, fontProviders } from "astro/config";
 import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 
 export default defineConfig({
-  // URL pública del sitio. Cuando haya dominio propio, se cambia aquí.
+  // URL pública del sitio. Al tener dominio propio se cambia solo esta línea:
+  // la usan el canonical, Open Graph, el sitemap y robots.txt.
   site: "https://portfolio-seven-blue-67.vercel.app",
 
   // La fuente viene de un paquete npm: Astro la copia al sitio, la precarga
@@ -27,7 +29,7 @@ export default defineConfig({
     },
   ],
 
-  integrations: [icon(), react()],
+  integrations: [icon(), react(), sitemap()],
 
   vite: {
     plugins: [tailwindcss()],
