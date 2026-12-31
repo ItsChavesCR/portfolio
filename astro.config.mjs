@@ -8,7 +8,7 @@ import icon from "astro-icon";
 export default defineConfig({
   // URL pública del sitio. Al tener dominio propio se cambia solo esta línea:
   // la usan el canonical, Open Graph, el sitemap y robots.txt.
-  site: "https://aaronchaves.dev",
+  site: "https://www.aaronchaves.dev",
 
   // La fuente viene de un paquete npm: Astro la copia al sitio, la precarga
   // y genera una fuente de respaldo para que el texto no salte al cargar.
