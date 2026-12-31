@@ -1,0 +1,36 @@
+[
+  {
+    "id": "licenciatura",
+    "degree": "Licenciatura en Informática con Énfasis en Sistemas Web",
+    "institution": "Universidad Nacional de Costa Rica",
+    "start": "2026-02"
+  },
+  {
+    "id": "bachillerato",
+    "degree": "Bachillerato en Ingeniería en Sistemas de Información",
+    "institution": "Universidad Nacional de Costa Rica",
+    "start": "2024-07",
+    "end": "2025-11"
+  },
+  {
+    "id": "diplomado",
+    "degree": "Diplomado en Programación de Aplicaciones Informáticas",
+    "institution": "Universidad Nacional de Costa Rica",
+    "start": "2022-03",
+    "end": "2024-06"
+  },
+  {
+    "id": "tecnico-medio",
+    "degree": "Técnico Medio en Secretariado Ejecutivo",
+    "institution": "Colegio Técnico Profesional de Corralillo",
+    "start": "2019-02",
+    "end": "2021-12"
+  },
+  {
+    "id": "bachiller",
+    "degree": "Bachiller en Educación Media",
+    "institution": "Colegio Técnico Profesional de Corralillo",
+    "start": "2016-02",
+    "end": "2021-12"
+  }
+]

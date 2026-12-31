@@ -1,0 +1,76 @@
+---
+import { Font } from "astro:assets";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { site, socials } from "@/data/site";
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Para páginas que no deben salir en buscadores. */
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL("/og.png", Astro.site);
+
+// Datos estructurados: le dicen a Google quién es la persona del sitio.
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  url: new URL("/", Astro.site),
+  sameAs: [socials.linkedin.href, socials.github.href],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Nacional de Costa Rica" },
+};
+---
+
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <Font cssVariable="--font-inter" preload />
+
+    {/* is:inline: se ejecuta antes de pintar, así no parpadea el tema equivocado. */}
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem("portfolio-theme");
+        document.documentElement.classList.toggle("dark", saved !== "light");
+      } catch {
+        // Sin acceso a localStorage se queda el tema oscuro por defecto.
+      }
+    </script>
+  </head>
+  <body
+    class="min-h-screen bg-linear-to-b from-slate-50 to-white font-sans text-slate-800 antialiased dark:from-slate-950 dark:to-slate-900 dark:text-slate-100"
+  >
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

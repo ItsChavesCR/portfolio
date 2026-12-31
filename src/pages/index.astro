@@ -1,0 +1,37 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import About from "@/components/About.astro";
+import Contact from "@/components/Contact.astro";
+import Experience from "@/components/Experience.astro";
+import Hero from "@/components/Hero.astro";
+import Highlights from "@/components/Highlights.astro";
+import Projects from "@/components/Projects.astro";
+import Section from "@/components/Section.astro";
+import Skills from "@/components/Skills.astro";
+import { site } from "@/data/site";
+---
+
+<BaseLayout
+  title={`${site.name} | ${site.role}`}
+  description={`Portafolio de ${site.name}, ingeniero en Sistemas de Información y desarrollador Full Stack en Costa Rica.`}
+>
+  <Hero />
+  <Section id="highlights" accent="Mis" title="destacados">
+    <Highlights />
+  </Section>
+  <Section id="about" accent="Sobre" title="mí" muted>
+    <About />
+  </Section>
+  <Section id="projects" accent="Mis" title="proyectos">
+    <Projects />
+  </Section>
+  <Section id="experience" accent="Experiencia" title="profesional" muted>
+    <Experience />
+  </Section>
+  <Section id="skills" accent="Mis" title="habilidades">
+    <Skills />
+  </Section>
+  <Section id="contact" accent="Contáctame" muted>
+    <Contact />
+  </Section>
+</BaseLayout>

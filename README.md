@@ -1,34 +1,40 @@
 # Portafolio de Aaron Chaves Baltodano
 
-¡Hola! 👋 Me llamo **Aaron Chaves Baltodano**.  
-Soy estudiante de cuarto año de **Ingeniería en Sistemas** en la **Universidad Nacional de Costa Rica (UNA)**.  
-Desde temprana edad me ha apasionado la tecnología y la forma en que puede transformar ideas en soluciones útiles. Este portafolio es una recopilación de algunos de los proyectos en los que he trabajado, donde aplico mis conocimientos en desarrollo web y diseño de interfaces modernas y funcionales.
+Sitio personal de **Aaron Chaves Baltodano**, ingeniero en Sistemas de Información y desarrollador Full Stack en Costa Rica. Reúne mi perfil, experiencia, proyectos y CV.
 
-## 👨‍💻 Sobre el portafolio
+## Tecnologías
 
-En este portafolio encontrarás:
+- **Astro 7**: genera el sitio como HTML estático.
+- **Tailwind CSS 4**: estilos y tema claro/oscuro.
+- **React 19**: solo en el formulario de contacto, como isla.
+- **TypeScript** y **Zod**: tipos y validación del contenido.
 
-- Información personal y profesional sobre mí.
-- Un resumen de mi experiencia en desarrollo y habilidades técnicas.
-- Proyectos destacados que he realizado de manera individual o en equipo.
-- Acceso a mi currículum actualizado para conocer más sobre mi perfil académico y profesional.
+## Desarrollo local
 
-## 🚀 Tecnologías utilizadas
+Requiere Node 22 (22.23.4 o superior).
 
-Este proyecto fue construido utilizando las siguientes tecnologías:
+```bash
+npm install
+npm run dev
+```
 
-- **Next.js** – Framework de React para aplicaciones web modernas, con renderizado híbrido.
-- **Tailwind CSS** – Framework de utilidades para estilizar componentes de forma rápida y elegante.
-- **Lucide React** – Librería de íconos en React con un diseño simple y consistente.
+`npm run build` revisa los tipos y compila el sitio en `dist/`. `npm run preview` muestra el resultado.
 
-## 📫 Contacto
+## Dónde cambiar cada cosa
 
-Si deseas ponerte en contacto conmigo:
+| Qué | Dónde |
+|---|---|
+| Correo, redes, menú y ruta del CV | `src/data/site.ts` |
+| Habilidades | `src/data/skills.ts` |
+| Proyectos | `src/content/projects/`, un `.md` por proyecto |
+| Portadas de proyectos | `src/assets/projects/` |
+| Experiencia | `src/content/experience/`, un `.md` por empleo |
+| Educación y certificaciones | `src/content/education.json` y `certifications.json` |
+| CV descargable | `public/cv-aaron-chaves-baltodano.pdf` |
+| Imagen al compartir el enlace | `public/og.png` |
+| Dominio | `site` en `astro.config.mjs` |
 
-- **Email:** achaba03x@gmail.com  
-- **LinkedIn:** [Aaron Chaves Baltodano](https://www.linkedin.com/in/aaron-chaves-baltodano-47695a2bb/)  
-- **GitHub:** [ItsChavesCR](https://github.com/ItsChavesCR)  
+## Contacto
 
----
-
-Gracias por visitar mi portafolio ✨
+- **LinkedIn:** [aaronchavesb](https://www.linkedin.com/in/aaronchavesb/)
+- **GitHub:** [ItsChavesCR](https://github.com/ItsChavesCR)

@@ -1,0 +1,25 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Cambiar entre tema claro y oscuro"
+  class="grid size-11 cursor-pointer place-items-center rounded-full text-slate-700 transition-colors hover:bg-slate-200 dark:text-yellow-300 dark:hover:bg-slate-800"
+>
+  {/* El CSS decide qué icono se ve, así nunca aparece el equivocado. */}
+  <Icon name="tabler:moon" class="size-6 dark:hidden" />
+  <Icon name="tabler:sun" class="hidden size-6 dark:block" />
+</button>
+
+<script>
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const isDark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+    } catch {
+      // Sin localStorage el tema cambia, pero no se recuerda.
+    }
+  });
+</script>

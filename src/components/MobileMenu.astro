@@ -1,0 +1,75 @@
+---
+import { Icon } from "astro-icon/components";
+import DownloadCV from "@/components/DownloadCV.astro";
+import { navLinks } from "@/data/site";
+
+const iconButton =
+  "grid size-11 cursor-pointer place-items-center rounded-full text-slate-700 transition-colors hover:bg-slate-200 dark:text-slate-200 dark:hover:bg-slate-800";
+---
+
+<button
+  type="button"
+  data-menu-open
+  aria-label="Abrir menú"
+  aria-haspopup="dialog"
+  aria-expanded="false"
+  aria-controls="mobile-menu"
+  class:list={[iconButton, "lg:hidden"]}
+>
+  <Icon name="tabler:menu-2" class="size-6" />
+</button>
+
+{/* <dialog> ya trae de fábrica el foco atrapado, la tecla Escape y el fondo. */}
+<dialog
+  id="mobile-menu"
+  aria-label="Menú"
+  class="mr-0 ml-auto h-dvh max-h-none w-4/5 max-w-sm bg-white p-6 text-slate-800 backdrop:bg-black/60 dark:bg-slate-900 dark:text-slate-100"
+>
+  <div class="mb-6 flex items-center justify-between">
+    <p class="text-xl font-bold text-teal-700 dark:text-teal-400">Menú</p>
+    <button type="button" data-menu-close aria-label="Cerrar menú" class={iconButton}>
+      <Icon name="tabler:x" class="size-6" />
+    </button>
+  </div>
+  <nav aria-label="Menú móvil" class="mb-8 flex flex-col">
+    {
+      navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="border-b border-slate-200 py-3 transition-colors hover:text-teal-700 dark:border-slate-800 dark:hover:text-teal-400"
+        >
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+  <DownloadCV />
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>("#mobile-menu");
+  const openButton = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+
+  if (menu && openButton) {
+    openButton.addEventListener("click", () => {
+      menu.showModal();
+      openButton.setAttribute("aria-expanded", "true");
+    });
+
+    // "close" salta siempre: con el botón, un enlace, el fondo o Escape.
+    menu.addEventListener("close", () => openButton.setAttribute("aria-expanded", "false"));
+
+    menu.addEventListener("click", (event) => {
+      const target = event.target as Element;
+      // Un clic en el fondo oscuro llega al propio <dialog>, fuera de su caja.
+      const onBackdrop =
+        target === menu && event.clientX < menu.getBoundingClientRect().left;
+      if (onBackdrop || target.closest("a, [data-menu-close]")) menu.close();
+    });
+
+    // Al ensanchar la ventana aparece el menú de escritorio.
+    matchMedia("(min-width: 64rem)").addEventListener("change", (event) => {
+      if (event.matches) menu.close();
+    });
+  }
+</script>

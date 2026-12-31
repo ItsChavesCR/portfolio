@@ -1,0 +1,182 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import photo from "@/assets/aaron-chaves.webp";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ButtonLink from "@/components/ButtonLink.astro";
+import Certifications from "@/components/Certifications.astro";
+import DownloadCV from "@/components/DownloadCV.astro";
+import Education from "@/components/Education.astro";
+import { site } from "@/data/site";
+import { softSkills } from "@/data/skills";
+
+const interests = [
+  { name: "Fotografía", icon: "tabler:camera" },
+  { name: "Fútbol", icon: "tabler:ball-football" },
+  { name: "Gimnasio", icon: "tabler:barbell" },
+  { name: "Viajes", icon: "tabler:plane" },
+  { name: "Música", icon: "tabler:music" },
+  { name: "Videojuegos", icon: "tabler:device-gamepad-2" },
+];
+
+const languages = [
+  { name: "Español", level: "Nativo" },
+  { name: "Inglés", level: "Básico" },
+];
+
+const headingClass =
+  "mb-8 border-b border-slate-200 pb-2 text-2xl font-bold dark:border-slate-800";
+const subheadingClass = "mb-4 flex items-center gap-2 text-xl font-semibold";
+const accentClass = "text-teal-700 dark:text-teal-400";
+---
+
+<BaseLayout
+  title={`Sobre mí | ${site.name}`}
+  description={`Conoce a ${site.name}: perfil profesional, habilidades e intereses.`}
+>
+  <div class="mx-auto max-w-7xl space-y-16 px-4 py-10 text-slate-700 sm:px-8 dark:text-slate-300">
+    <section class="flex flex-col items-center gap-10 md:flex-row">
+      <div class="flex justify-center md:w-1/3">
+        <Image
+          src={photo}
+          alt={`Retrato de ${site.name}`}
+          width={320}
+          height={320}
+          densities={[1, 2]}
+          loading="eager"
+          class="aspect-square h-auto w-64 rounded-full border-4 border-teal-400 md:w-80"
+        />
+      </div>
+      <div class="space-y-4 md:w-2/3">
+        <h1 class="text-3xl font-bold text-slate-800 dark:text-slate-100">
+          Hola, soy <span class={accentClass}>{site.shortName}</span>
+        </h1>
+        <p class="text-xl">{site.role}</p>
+        <p>
+          Actualmente curso la Licenciatura en Informática con Énfasis en
+          Sistemas Web en la Universidad Nacional de Costa Rica. Tengo
+          experiencia en desarrollo de software Full Stack, integración de
+          servicios REST, bases de datos relacionales y despliegue de
+          aplicaciones web.
+        </p>
+        <p>
+          He participado en proyectos con metodologías ágiles, usando
+          herramientas de control de versiones y gestión de tareas. Me
+          caracterizan el análisis, la resolución de problemas, el trabajo en
+          equipo y la adaptación a nuevas tecnologías. Quiero desarrollarme en
+          distintas áreas de las Tecnologías de la Información, en especial
+          DevOps y el análisis de datos.
+        </p>
+        <DownloadCV />
+      </div>
+    </section>
+
+    <section>
+      <h2 class={headingClass}>
+        <span class={accentClass}>Educación</span> y certificaciones
+      </h2>
+      <div class="grid gap-10 md:grid-cols-2">
+        <div>
+          <h3 class={subheadingClass}>
+            <Icon name="tabler:school" class:list={["size-5", accentClass]} />
+            Educación
+          </h3>
+          <Education />
+        </div>
+        <div>
+          <h3 class={subheadingClass}>
+            <Icon name="tabler:certificate" class:list={["size-5", accentClass]} />
+            Cursos y certificaciones
+          </h3>
+          <Certifications />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class={headingClass}><span class={accentClass}>Habilidades</span> blandas</h2>
+      <ul class="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+        {
+          softSkills.map((skill) => (
+            <li class="flex items-center gap-2">
+              <span class="size-1.5 shrink-0 rounded-full bg-teal-500" />
+              {skill}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2 class={headingClass}><span class={accentClass}>Lado</span> personal</h2>
+      <div class="grid gap-10 md:grid-cols-2">
+        <div>
+          <h3 class={subheadingClass}>
+            <Icon name="tabler:heart" class:list={["size-5", accentClass]} />
+            Intereses y pasatiempos
+          </h3>
+          <ul class="grid grid-cols-2 gap-4">
+            {
+              interests.map((interest) => (
+                <li class="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-3 text-sm sm:p-4 sm:text-base dark:border-slate-700 dark:bg-slate-800">
+                  <Icon name={interest.icon} class:list={["size-6 shrink-0", accentClass]} />
+                  {interest.name}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="space-y-8">
+          <div>
+            <h3 class={subheadingClass}>
+              <Icon name="tabler:language" class:list={["size-5", accentClass]} />
+              Idiomas
+            </h3>
+            <ul class="space-y-3">
+              {
+                languages.map((language) => (
+                  <li class="flex items-center justify-between">
+                    {language.name}
+                    <span class="rounded-full bg-teal-100 px-3 py-1 text-xs font-semibold text-teal-800 dark:bg-teal-900 dark:text-teal-100">
+                      {language.level}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div>
+            <h3 class={subheadingClass}>
+              <Icon name="tabler:code" class:list={["size-5", accentClass]} />
+              Filosofía de programación
+            </h3>
+            <blockquote class="border-l-4 border-teal-500 py-2 pl-4 italic">
+              Creo que el código limpio y bien estructurado es tan importante
+              como el producto final. Escribir código mantenible no se trata
+              solo de seguir las mejores prácticas, sino de tener empatía por
+              los futuros desarrolladores (incluido tu futuro yo) que trabajarán
+              con tu código.
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-xl bg-teal-700 p-8 text-white">
+      <h2 class="mb-4 text-2xl font-bold">¿Trabajamos juntos?</h2>
+      <p class="mb-6">
+        Siempre estoy abierto a conversar sobre nuevos proyectos y oportunidades.
+      </p>
+      <a
+        href="/#contact"
+        class="inline-flex min-h-11 items-center rounded-md bg-white px-4 py-2 text-sm font-medium text-teal-800 transition-colors hover:bg-slate-100"
+      >
+        Contáctame
+      </a>
+    </section>
+
+    <ButtonLink href="/" variant="outline">
+      <Icon name="tabler:arrow-left" class="size-5" /> Volver al inicio
+    </ButtonLink>
+  </div>
+</BaseLayout>

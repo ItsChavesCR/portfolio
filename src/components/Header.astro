@@ -1,0 +1,50 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import MobileMenu from "@/components/MobileMenu.astro";
+import ThemeToggle from "@/components/ThemeToggle.astro";
+import photo from "@/assets/aaron-chaves.webp";
+import { navLinks, site, socials } from "@/data/site";
+
+const linkClass =
+  "text-slate-700 transition-colors hover:text-teal-700 dark:text-slate-200 dark:hover:text-teal-400";
+---
+
+<header class="mx-auto flex max-w-7xl items-center justify-between px-4 py-6 sm:px-8">
+  <a href="/" class="flex items-center gap-3">
+    <Image
+      src={photo}
+      alt=""
+      width={48}
+      height={48}
+      densities={[1, 2, 3]}
+      loading="eager"
+      class="size-12 rounded-full border-2 border-teal-400"
+    />
+    <span class="text-xl font-bold text-teal-700 dark:text-teal-400">
+      {site.shortName}
+    </span>
+  </a>
+
+  <nav aria-label="Principal" class="hidden items-center gap-8 lg:flex">
+    {navLinks.map((link) => <a href={link.href} class={linkClass}>{link.label}</a>)}
+  </nav>
+
+  <div class="flex items-center">
+    <ThemeToggle />
+    {
+      [socials.github, socials.linkedin].map((social) => (
+        <a
+          href={social.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={social.label}
+          class:list={["hidden size-11 place-items-center sm:grid", linkClass]}
+        >
+          <Icon name={social.icon} class="size-6" />
+        </a>
+      ))
+    }
+    <MobileMenu />
+  </div>
+</header>

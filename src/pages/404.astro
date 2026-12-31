@@ -1,0 +1,20 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ButtonLink from "@/components/ButtonLink.astro";
+import { site } from "@/data/site";
+---
+
+<BaseLayout
+  title={`Página no encontrada | ${site.name}`}
+  description="La página que buscas no existe o cambió de dirección."
+  noindex
+>
+  <section class="mx-auto max-w-xl px-4 py-32 text-center">
+    <p class="mb-2 text-6xl font-bold text-teal-700 dark:text-teal-400">404</p>
+    <h1 class="mb-4 text-2xl font-bold sm:text-3xl">Página no encontrada</h1>
+    <p class="mb-8 text-slate-700 dark:text-slate-300">
+      La página que buscas no existe o cambió de dirección.
+    </p>
+    <ButtonLink href="/">Volver al inicio</ButtonLink>
+  </section>
+</BaseLayout>
