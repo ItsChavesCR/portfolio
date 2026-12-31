@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import ButtonLink from "@/components/ButtonLink.astro";
+import DownloadCV from "@/components/DownloadCV.astro";
 import photo from "@/assets/aaron-chaves.webp";
 import { site } from "@/data/site";
 ---
@@ -20,7 +21,10 @@ import { site } from "@/data/site";
       He trabajado en proyectos con metodologías ágiles, control de versiones y
       gestión de tareas. Me interesan especialmente DevOps y el análisis de datos.
     </p>
-    <ButtonLink href="/about" variant="outline">Más sobre mí</ButtonLink>
+    <div class="flex flex-wrap gap-4 pt-2">
+      <DownloadCV />
+      <ButtonLink href="/about" variant="outline">Más sobre mí</ButtonLink>
+    </div>
   </div>
   <div class="order-1 flex justify-center md:order-2">
     <Image

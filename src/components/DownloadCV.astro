@@ -1,0 +1,9 @@
+---
+import { Icon } from "astro-icon/components";
+import ButtonLink from "@/components/ButtonLink.astro";
+import { site } from "@/data/site";
+---
+
+<ButtonLink href={site.cv} download>
+  <Icon name="tabler:file-download" class="size-5" /> Descargar CV
+</ButtonLink>

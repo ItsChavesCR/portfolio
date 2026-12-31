@@ -1,0 +1,36 @@
+[
+  {
+    "id": "nextjs",
+    "name": "Next.js: El framework de React para producción",
+    "issuer": "DevTalles",
+    "year": 2026
+  },
+  {
+    "id": "desarrollo-ia",
+    "name": "Iniciación al Desarrollo con Inteligencia Artificial (IA)",
+    "issuer": "MoureDev y BIG School",
+    "year": 2026,
+    "url": "https://drive.google.com/file/d/1HuxXJLibmbYvbR81uWEQhyg5d9ncrVdf/view"
+  },
+  {
+    "id": "react",
+    "name": "Master en React: Learn ReactJS, Hooks, MERN, NodeJS, JWT+",
+    "issuer": "Udemy",
+    "year": 2025,
+    "url": "https://drive.google.com/file/d/1LacOnMGCJoR6M0KUnn2UytIPChs5GGcl/view"
+  },
+  {
+    "id": "rpa",
+    "name": "Automatización robótica de procesos RPA",
+    "issuer": "UiPath",
+    "year": 2024,
+    "url": "https://drive.google.com/file/d/1GOcjor_qjlIacF679m-FeSgNAFns6bOd/view"
+  },
+  {
+    "id": "scrum",
+    "name": "Scrum Fundamentals Certified (SFC)",
+    "issuer": "SCRUMstudy",
+    "year": 2024,
+    "url": "https://drive.google.com/file/d/1CN8BA-5PqLK5WcI5jMOpAfzEl4_jQ9CK/view"
+  }
+]

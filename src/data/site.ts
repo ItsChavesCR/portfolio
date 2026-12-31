@@ -5,6 +5,7 @@ export const site = {
   shortName: "Aaron Chaves",
   role: "Ingeniero en Sistemas de Información",
   email: "aaron.chaves.baltodano03@gmail.com",
+  cv: "/cv-aaron-chaves-baltodano.pdf",
 };
 
 export const socials = {
@@ -38,6 +39,7 @@ export const socials = {
 export const navLinks = [
   { label: "Inicio", href: "/#home" },
   { label: "Sobre mí", href: "/#about" },
+  { label: "Experiencia", href: "/#experience" },
   { label: "Habilidades", href: "/#skills" },
   { label: "Contacto", href: "/#contact" },
 ];

@@ -4,6 +4,9 @@ import { Icon } from "astro-icon/components";
 import photo from "@/assets/aaron-chaves.webp";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ButtonLink from "@/components/ButtonLink.astro";
+import Certifications from "@/components/Certifications.astro";
+import DownloadCV from "@/components/DownloadCV.astro";
+import Education from "@/components/Education.astro";
 import { site } from "@/data/site";
 import { softSkills } from "@/data/skills";
 
@@ -64,6 +67,29 @@ const accentClass = "text-teal-700 dark:text-teal-400";
           distintas áreas de las Tecnologías de la Información, en especial
           DevOps y el análisis de datos.
         </p>
+        <DownloadCV />
+      </div>
+    </section>
+
+    <section>
+      <h2 class={headingClass}>
+        <span class={accentClass}>Educación</span> y certificaciones
+      </h2>
+      <div class="grid gap-10 md:grid-cols-2">
+        <div>
+          <h3 class={subheadingClass}>
+            <Icon name="tabler:school" class:list={["size-5", accentClass]} />
+            Educación
+          </h3>
+          <Education />
+        </div>
+        <div>
+          <h3 class={subheadingClass}>
+            <Icon name="tabler:certificate" class:list={["size-5", accentClass]} />
+            Cursos y certificaciones
+          </h3>
+          <Certifications />
+        </div>
       </div>
     </section>
 
