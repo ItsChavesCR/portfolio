@@ -1,5 +1,7 @@
 ---
 import { Font } from "astro:assets";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
 import "@/styles/global.css";
 
 interface Props {
@@ -33,6 +35,10 @@ const { title, description } = Astro.props;
   <body
     class="min-h-screen bg-linear-to-b from-slate-50 to-white font-sans text-slate-800 antialiased dark:from-slate-950 dark:to-slate-900 dark:text-slate-100"
   >
-    <slot />
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

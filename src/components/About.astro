@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import ButtonLink from "@/components/ButtonLink.astro";
+import photo from "@/assets/aaron-chaves.webp";
+import { site } from "@/data/site";
+---
+
+<div class="grid items-center gap-10 md:grid-cols-2">
+  <div class="order-2 space-y-4 text-slate-700 md:order-1 dark:text-slate-300">
+    <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-100">
+      ¡Hola! Soy <span class="text-teal-700 dark:text-teal-400">{site.shortName}</span>
+    </h3>
+    <p>
+      Soy ingeniero en Sistemas de Información y curso la Licenciatura en
+      Informática con Énfasis en Sistemas Web. Tengo experiencia en desarrollo
+      Full Stack, integración de servicios REST, bases de datos relacionales y
+      despliegue de aplicaciones web.
+    </p>
+    <p>
+      He trabajado en proyectos con metodologías ágiles, control de versiones y
+      gestión de tareas. Me interesan especialmente DevOps y el análisis de datos.
+    </p>
+    <ButtonLink href="/about" variant="outline">Más sobre mí</ButtonLink>
+  </div>
+  <div class="order-1 flex justify-center md:order-2">
+    <Image
+      src={photo}
+      alt={`Retrato de ${site.name}`}
+      width={320}
+      height={320}
+      densities={[1, 2]}
+      class="aspect-square h-auto w-64 rounded-full border-4 border-teal-400 md:w-80"
+    />
+  </div>
+</div>

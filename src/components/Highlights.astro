@@ -1,0 +1,60 @@
+---
+import HighlightCard from "@/components/HighlightCard.astro";
+
+const favorites = ["React", "Next.js", "TypeScript", "NestJS", "TailwindCSS"];
+const detail = "text-sm text-slate-600 dark:text-slate-300";
+---
+
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 md:gap-6">
+  <HighlightCard
+    title="Proyectos destacados"
+    icon="tabler:briefcase"
+    featured
+    class="sm:col-span-2 md:row-span-2"
+  >
+    <div>
+      <p class="text-5xl font-bold md:text-6xl">3</p>
+      <p class="mt-2 text-sm text-teal-900 dark:text-teal-100">
+        Bike and Bed Global, Sistema CACPJ y Hat Trick Jerseys
+      </p>
+    </div>
+  </HighlightCard>
+
+  <HighlightCard title="Certificaciones" icon="tabler:certificate" class="md:col-span-2">
+    <p class={detail}>
+      <span class="mr-1 text-3xl font-bold text-slate-900 dark:text-white">5</span>
+      cursos y certificaciones
+    </p>
+  </HighlightCard>
+
+  <HighlightCard title="Scrum Master" icon="tabler:users-group" class="md:col-span-2">
+    <p class={detail}>Gestión de sprints y entregables en Bike and Bed Global</p>
+  </HighlightCard>
+
+  <HighlightCard title="Licenciatura en curso" icon="tabler:school" class="md:col-span-2">
+    <p class={detail}>Informática con Énfasis en Sistemas Web, UNA</p>
+  </HighlightCard>
+
+  <HighlightCard title="Café" icon="tabler:coffee" class="md:col-span-2">
+    <p class="text-3xl font-bold text-slate-900 dark:text-white">
+      <span aria-hidden="true">∞</span><span class="sr-only">Infinito</span>
+    </p>
+  </HighlightCard>
+
+  <HighlightCard
+    title="Tecnologías favoritas"
+    icon="tabler:rocket"
+    featured
+    class="sm:col-span-2 md:col-span-4"
+  >
+    <ul class="flex flex-wrap gap-2">
+      {
+        favorites.map((name) => (
+          <li class="rounded-md bg-teal-700 px-2 py-1 text-sm text-white dark:bg-teal-800/60 dark:text-teal-100">
+            {name}
+          </li>
+        ))
+      }
+    </ul>
+  </HighlightCard>
+</div>
