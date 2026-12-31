@@ -1,0 +1,27 @@
+/* source() limita la búsqueda de clases a src/, para ignorar los
+   componentes antiguos de Next.js que siguen en la raíz. */
+@import "tailwindcss" source("../");
+
+/* dark: responde a la clase .dark del <html>, no a la preferencia del sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

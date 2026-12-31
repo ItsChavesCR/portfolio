@@ -1,0 +1,38 @@
+---
+import { Font } from "astro:assets";
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <Font cssVariable="--font-inter" preload />
+
+    {/* is:inline: se ejecuta antes de pintar, así no parpadea el tema equivocado. */}
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem("portfolio-theme");
+        document.documentElement.classList.toggle("dark", saved !== "light");
+      } catch {
+        // Sin acceso a localStorage se queda el tema oscuro por defecto.
+      }
+    </script>
+  </head>
+  <body
+    class="min-h-screen bg-linear-to-b from-slate-50 to-white font-sans text-slate-800 antialiased dark:from-slate-950 dark:to-slate-900 dark:text-slate-100"
+  >
+    <slot />
+  </body>
+</html>

@@ -17,8 +17,9 @@
 /.next/
 /out/
 
-# production
-/build
+# astro
+/dist/
+/.astro/
 
 # misc
 .DS_Store
