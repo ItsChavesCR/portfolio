@@ -19,6 +19,11 @@
     color-scheme: dark;
   }
 
+  /* Con el menú móvil abierto, la página de atrás no se desplaza. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

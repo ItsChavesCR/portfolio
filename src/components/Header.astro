@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
+import MobileMenu from "@/components/MobileMenu.astro";
+import ThemeToggle from "@/components/ThemeToggle.astro";
 import photo from "@/assets/aaron-chaves.webp";
 import { navLinks, site, socials } from "@/data/site";
 
@@ -29,6 +31,7 @@ const linkClass =
   </nav>
 
   <div class="flex items-center">
+    <ThemeToggle />
     {
       [socials.github, socials.linkedin].map((social) => (
         <a
@@ -36,11 +39,12 @@ const linkClass =
           target="_blank"
           rel="noopener noreferrer"
           aria-label={social.label}
-          class:list={["grid size-11 place-items-center", linkClass]}
+          class:list={["hidden size-11 place-items-center sm:grid", linkClass]}
         >
           <Icon name={social.icon} class="size-6" />
         </a>
       ))
     }
+    <MobileMenu />
   </div>
 </header>

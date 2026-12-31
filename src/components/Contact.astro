@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import ContactForm from "@/components/ContactForm";
 import { site, socials } from "@/data/site";
 
 const channels = [
@@ -9,24 +10,29 @@ const channels = [
 ];
 ---
 
-<div class="mx-auto max-w-xl">
-  <p class="mb-6 text-slate-700 dark:text-slate-300">
-    ¿Tienes un proyecto en mente o simplemente quieres conectar? Escríbeme y te
-    responderé lo antes posible.
-  </p>
-  <ul>
-    {
-      channels.map((channel) => (
-        <li>
-          <a
-            href={channel.href}
-            class="flex min-h-11 items-center gap-3 text-slate-700 transition-colors hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-400"
-          >
-            <Icon name={channel.icon} class="size-5 shrink-0 text-teal-700 dark:text-teal-400" />
-            <span class="min-w-0 wrap-anywhere">{channel.text}</span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+<div class="mx-auto grid max-w-4xl gap-10 text-slate-700 md:grid-cols-2 dark:text-slate-300">
+  <div>
+    <p class="mb-6 text-slate-700 dark:text-slate-300">
+      ¿Tienes un proyecto en mente o simplemente quieres conectar? Completa el
+      formulario o escríbeme directamente.
+    </p>
+    <ul>
+      {
+        channels.map((channel) => (
+          <li>
+            <a
+              href={channel.href}
+              class="flex min-h-11 items-center gap-3 text-slate-700 transition-colors hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-400"
+            >
+              <Icon name={channel.icon} class="size-5 shrink-0 text-teal-700 dark:text-teal-400" />
+              <span class="min-w-0 wrap-anywhere">{channel.text}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  {/* Isla: React solo se descarga cuando esta sección entra en pantalla. */}
+  <ContactForm client:visible email={site.email} />
 </div>
