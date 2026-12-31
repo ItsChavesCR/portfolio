@@ -18,6 +18,24 @@ const experience = defineCollection({
   }),
 });
 
+// image() comprueba que la portada exista y permite optimizarla con <Image />.
+const projects = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      role: z.string(),
+      order: z.number().int(),
+      cover: image(),
+      coverAlt: z.string(),
+      technologies: z.array(z.string()),
+      // Sin enlace, la tarjeta no muestra el botón.
+      demoUrl: z.url().optional(),
+      codeUrl: z.url().optional(),
+      codeLabel: z.string().default("Código"),
+    }),
+});
+
 // Listas cortas y sin texto largo: basta un JSON con todas las entradas.
 const education = defineCollection({
   loader: file("./src/content/education.json"),
@@ -39,4 +57,4 @@ const certifications = defineCollection({
   }),
 });
 
-export const collections = { experience, education, certifications };
+export const collections = { projects, experience, education, certifications };

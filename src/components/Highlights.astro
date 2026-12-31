@@ -2,6 +2,8 @@
 import { getCollection } from "astro:content";
 import HighlightCard from "@/components/HighlightCard.astro";
 
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const projectNames = new Intl.ListFormat("es").format(projects.map(({ data }) => data.title));
 const certifications = await getCollection("certifications");
 const favorites = ["React", "Next.js", "TypeScript", "NestJS", "TailwindCSS"];
 const detail = "text-sm text-slate-600 dark:text-slate-300";
@@ -15,9 +17,9 @@ const detail = "text-sm text-slate-600 dark:text-slate-300";
     class="sm:col-span-2 md:row-span-2"
   >
     <div>
-      <p class="text-5xl font-bold md:text-6xl">3</p>
+      <p class="text-5xl font-bold md:text-6xl">{projects.length}</p>
       <p class="mt-2 text-sm text-teal-900 dark:text-teal-100">
-        Bike and Bed Global, Sistema CACPJ y Hat-Trick Jerseys
+        {projectNames}
       </p>
     </div>
   </HighlightCard>

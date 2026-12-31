@@ -5,6 +5,7 @@ import Contact from "@/components/Contact.astro";
 import Experience from "@/components/Experience.astro";
 import Hero from "@/components/Hero.astro";
 import Highlights from "@/components/Highlights.astro";
+import Projects from "@/components/Projects.astro";
 import Section from "@/components/Section.astro";
 import Skills from "@/components/Skills.astro";
 import { site } from "@/data/site";
@@ -21,13 +22,16 @@ import { site } from "@/data/site";
   <Section id="about" accent="Sobre" title="mí" muted>
     <About />
   </Section>
-  <Section id="experience" accent="Experiencia" title="profesional">
+  <Section id="projects" accent="Mis" title="proyectos">
+    <Projects />
+  </Section>
+  <Section id="experience" accent="Experiencia" title="profesional" muted>
     <Experience />
   </Section>
-  <Section id="skills" accent="Mis" title="habilidades" muted>
+  <Section id="skills" accent="Mis" title="habilidades">
     <Skills />
   </Section>
-  <Section id="contact" accent="Contáctame">
+  <Section id="contact" accent="Contáctame" muted>
     <Contact />
   </Section>
 </BaseLayout>
